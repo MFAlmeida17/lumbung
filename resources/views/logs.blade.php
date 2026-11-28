@@ -1,0 +1,2 @@
+@extends('layout')@section('content')<h1>Log audit</h1><div class="box tw"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th></tr></thead>
+@foreach($logs as $l)<tr><td>{{ $T::g($l->created_at) }}<span class="hj">{{ $T::h($l->created_at) }} · {{ $l->created_at->timezone(config('app.timezone'))->format('H:i') }}</span></td><td>{{ $l->user?->username }}</td><td>{{ $l->action }}</td></tr>@endforeach</table></div>@endsection
